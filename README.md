@@ -24,4 +24,22 @@ Ab Version 1.12.0 findest du unter Windows **Updates** in der Kopfzeile und unte
 
 Die Dateien `updates.json` und `updates.sig` dienen der Updateprüfung in den Apps. Für die manuelle Installation genügt das passende Paket.
 
+## Windows 1.12.0
+
+Falls die Updatesuche trotz Internetverbindung meldet, GitHub sei nicht erreichbar, kann die .NET-Laufzeit eine zusätzliche Einstellung benötigen. Die Dateiübertragung ist davon unabhängig.
+
+1. Marea schließen und den Ordner mit `Marea.exe` öffnen.
+2. Wenn dort noch keine `Marea.exe.config` liegt, den folgenden Text im Windows-Editor als **Marea.exe.config** neben der EXE speichern. Als Dateityp **Alle Dateien** auswählen, damit kein `.txt` angehängt wird. Eine vorhandene Datei beibehalten.
+3. Marea neu starten und unter **Updates → Nach Updates suchen** prüfen.
+
+```xml
+<configuration>
+  <runtime>
+    <AppContextSwitchOverrides value="Switch.System.Net.DontEnableSystemDefaultTlsVersions=false" />
+  </runtime>
+</configuration>
+```
+
+Diese [Einstellung für .NET Framework](https://learn.microsoft.com/de-de/dotnet/framework/network-programming/tls) lässt Windows das TLS-Protokoll für Marea auswählen. Sie erfordert keine Änderung am System.
+
 Dieses Repository enthält nur Informationen zur Auslieferung. Die von GitHub automatisch erzeugten Quellarchive enthalten keine App-Projektdateien.
